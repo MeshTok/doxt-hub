@@ -1,0 +1,8 @@
+# Doxt Hub plugin bundle patch.
+# Registers the host half (web proxy routes + agent tools).
+# The web client half is loaded by the DSH client module loader via `dsh.client`.
+- insert:
+    - id: doxt-hub
+      name: doxt-hub
+      config:
+        apiBase: https://doxt.com
