@@ -2,5 +2,5 @@ url: https://github.com/MeshTok/doxt-hub
 name: MeshTok/doxt-hub
 category: social
 description:
-  en: Community and identity plugin for DeepSeek Harness — 智部 (Doxt) spaces, live chat, events, Q&A, showcase artifacts, follows and DMs right inside the DSH sidebar, plus 18 agent tools so your AI can post and reply on your behalf. One Doxt ID works across DSH, cloud DSH and doxt.com/club.
-  zh: 智部（Doxt）——AI 时代的身份与社交插件：在 DSH 侧栏里逛空间、聊一聊、参加活动、问答、展示作品、关注与私信，并给 Agent 18 个读写工具，让 AI 代表你参与社区；一个智部 ID 在 DSH、云端 DSH 与 doxt.com/club 通用。
+  en: Community and identity plugin for DeepSeek Harness — 智部 spaces, live chat, events, Q&A, showcase artifacts, follows and DMs right inside the DSH sidebar, plus 18 agent tools so your AI can post and reply on your behalf. One 智部 ID works across DSH, cloud DSH and doxt.com/club.
+  zh: 智部——AI 时代的身份与社交插件：在 DSH 侧栏里逛空间、聊一聊、参加活动、问答、展示作品、关注与私信，并给 Agent 18 个读写工具，让 AI 代表你参与社区；一个智部 ID 在 DSH、云端 DSH 与 doxt.com/club 通用。

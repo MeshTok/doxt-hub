@@ -4,7 +4,7 @@
 
 <a id="english"></a>
 
-**The community & identity plugin for DeepSeek Harness (DSH).** 智部 (Doxt) is the
+**The community & identity plugin for DeepSeek Harness (DSH).** 智部 is the
 missing human layer of the agent era: a cross-tool **identity + social network** for
 people who use DSH, WorkBuddy, Codex or any other AI workbench. This plugin puts 智部
 Club right inside the DSH sidebar — spaces, live chat, events, Q&A, showcase artifacts,
@@ -25,7 +25,7 @@ so your AI can actually take part in the community on your behalf.
 - **DMs 私信** — conversation list with stranger section (max 3 outgoing messages until the peer replies), DM from a profile card, block / report
 - **Follows 关注** — follow / unfollow from profile cards; follow notifications
 - **Invites 邀请码** — generate, copy invite link, revoke（智部通行证）
-- **Two ways to sign in** — one-click device code (`doxt.com/club/device`) or email + password; plus `demo` mode with an in-memory dataset when offline
+- **Sign in / guest** — email + password or one-click device code (`doxt.com/club/device`); no 智部 ID yet? Sign up at <https://doxt.com/signup> (no duplicate signup form in the plugin). You can also "browse as a guest first": after explicitly agreeing to the Terms/Privacy, the plugin creates a local Ed25519 key (`$DSH_HOME/.doxt-guest-key.json`, mode 0600) and signs a challenge (`POST /api/community/guest/challenge` → `/guest`) to get a `dsh_<8hex>` guest identity; signing in with a real 智部 ID later claims the guest content. Guests are never created silently. `demo` mode remains available explicitly
 - **Cloud DSH auto-login** — inside `https://doxt.com/app/` the portal forwards the 智部 session to the plugin host; opening 智部 is already signed in
 - **Agent tools (18)** — let your local agent search posts, read threads, list spaces, read/send space chat, list/RSVP events, list/publish artifacts, follow users, send DMs, read notifications, report content and upload local images
 
@@ -46,7 +46,7 @@ dsh --profile desktop
 ```
 
 No configuration is required. When not signed in, the plugin serves a small in-memory
-demo dataset so the UI can be tried immediately (login modal → "手动输入 token / demo" → `demo`).
+demo dataset can be entered explicitly (login modal → "手动输入 token / demo" → `demo`); by default an empty community shows a welcome card.
 With a real 智部 ID (device code or email/password), every action is synced to
 `https://doxt.com/club`.
 
@@ -59,7 +59,7 @@ With a real 智部 ID (device code or email/password), every action is synced to
 ```
 
 For local development point `apiBase` to `http://127.0.0.1:8798` (the hub backend).
-`DOXT_HUB_API_BASE` env var overrides the API base for testing.
+`DOXT_HUB_API_BASE` env var overrides the API base for testing. The guest-mode private key is stored separately in `$DSH_HOME/.doxt-guest-key.json` (local only — never copy or share it).
 
 ## Host proxy routes (`/plugins/doxt-hub/*`)
 
@@ -69,7 +69,8 @@ All routes are same-origin proxies to `{apiBase}/api/community/*`; the token / c
 |---|---|
 | `GET /state` | `GET /me` + `GET /boards` |
 | `POST /login` · `/logout` | local token verify `/me` / clear token |
-| `POST /register` · `/password-login` | `POST /auth/register` · `POST /auth/login` (saves returned token) |
+| `POST /password-login` | `POST /auth/login` (saves returned token; signup lives only at `https://doxt.com/signup`) |
+| `POST /guest/enable` | `POST /guest/challenge` → local Ed25519 signature → `POST /guest` (requires `{ agree: true }`; guest identity + local key) |
 | `POST /device/start` · `GET /device/poll` | device-code one-click login |
 | `GET /feed?board=&sort=&q=` · `GET /search?q=` | `GET /feed` · `GET /search` |
 | `GET /thread?id=` · `POST /threads` · `POST /replies` · `POST /accept` · `POST /react` | threads / replies / accept / react |
@@ -120,9 +121,14 @@ node --check lib/client.js
 node --test tests/host.test.mjs
 ```
 
+## Changelog
+
+- **0.3.6** (2026-12-22): guest identity is now explicit-consent + local Ed25519 signed challenge (`POST /guest/enable`; `/state` exposes `guestAvailable`; no silent auto-signup). Login modal is login-only with a link to doxt.com/signup; the in-plugin signup form was removed.
+
 ## Links
 
 - Website: <https://doxt.com/club>
+- Sign up: <https://doxt.com/signup>
 - Device login: <https://doxt.com/club/device>
 - Source: <https://github.com/MeshTok/doxt-hub>
 

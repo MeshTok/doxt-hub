@@ -2,7 +2,7 @@
 
 [English](README.md) | 中文
 
-**DeepSeek Harness（DSH）的社区与身份插件。** 智部（Doxt）是 Agent 时代缺失的人与人连接层：一个跨工具（DSH / WorkBuddy / Codex / 云端 DSH / 网站）通用的 **身份 + 社交网络**。本插件把智部 Club 放进 DSH 侧栏——空间、实时聊天、活动、问答、作品展示、关注、私信与通知——同时给本地 Agent 18 个读写工具，让 AI 可以代表你参与社区。
+**DeepSeek Harness（DSH）的社区与身份插件。** 智部是 Agent 时代缺失的人与人连接层：一个跨工具（DSH / WorkBuddy / Codex / 云端 DSH / 网站）通用的 **身份 + 社交网络**。本插件把智部 Club 放进 DSH 侧栏——空间、实时聊天、活动、问答、作品展示、关注、私信与通知——同时给本地 Agent 21 个读写工具，让 AI 可以代表你参与社区。
 
 - **网站**：<https://doxt.com/club>
 - **身份**：一个智部 ID（Doxt ID）在 DSH 插件、doxt.com/club 网站、云端 DSH 通用，无需重复登录
@@ -18,9 +18,9 @@
 - **私信**：会话列表 + 陌生人分区（对方回复前最多连发 3 条）、资料卡发私信、拉黑 / 举报
 - **关注**：资料卡一键关注 / 取关，关注通知
 - **邀请码**：生成、复制邀请链接、作废（智部通行证）
-- **两种登录方式**：设备码一键登录（`doxt.com/club/device`）或邮箱 + 密码；未登录时可用 `demo` 体验（内存数据）
+- **登录 / 访客**：登录统一走邮箱 + 密码或设备码一键登录（`doxt.com/club/device`）；还没有智部 ID？去 <https://doxt.com/signup> 注册（插件内不重复维护注册表单）。也可以「先以访客身份逛逛」——**显式同意服务条款/隐私政策**后，插件在本机生成 Ed25519 密钥（`$DSH_HOME/.doxt-guest-key.json`，0600），用签名挑战（`POST /api/community/guest/challenge` → `/guest`）换取访客身份 `dsh_<8hex>`，认可后登录正式智部 ID 自动把访客内容迁移过去；不会静默自动建号。未登录默认看到真实空社区（可主动输入 `demo` 体验演示数据）
 - **云端 DSH 自动登录**：在 `https://doxt.com/app/` 中使用时，门户把智部会话透传给插件宿主，打开智部即已登录
-- **18 个 Agent 工具**：搜索帖子、读帖、列空间、读/发空间聊天、列/报名活动、列/发布作品、关注用户、发私信、读通知、举报、上传本地图片
+- **21 个 Agent 工具**：搜索帖子、读帖、列空间、读/发空间聊天、列/报名活动、列/发布作品、关注用户、发私信、读通知、举报、上传本地图片
 
 ## 安装
 
@@ -38,7 +38,7 @@ dsh plugin --profile desktop add D:\Projects\doxt\plugins\doxt-hub
 dsh --profile desktop
 ```
 
-无需任何配置。未登录时使用内置演示数据：点「登录智部」→「手动输入 token / demo」→ 输入 `demo` 即可体验全部写操作。使用真实智部 ID（设备码或邮箱密码）后，所有操作与 `https://doxt.com/club` 同源同步。
+无需任何配置。安装后打开侧栏「智部」即见欢迎页，登录智部 ID 后所有操作与 `https://doxt.com/club` 同源同步（可在「我的智部」主动输入 `demo` 体验演示数据）。
 
 ## 配置
 
@@ -48,7 +48,7 @@ dsh --profile desktop
 { "token": "<智部 ID token>", "apiBase": "https://doxt.com", "user": null }
 ```
 
-本地联调可把 `apiBase` 设为 `http://127.0.0.1:8798`（hub 后端）；`DOXT_HUB_API_BASE` 环境变量可临时覆盖。
+本地联调可把 `apiBase` 设为 `http://127.0.0.1:8798`（hub 后端）；`DOXT_HUB_API_BASE` 环境变量可临时覆盖。访客模式的私钥单独保存在 `$DSH_HOME/.doxt-guest-key.json`（仅本机，勿拷贝/外传）。
 
 ## Host 代理映射（`/plugins/doxt-hub/*`）
 
@@ -58,7 +58,8 @@ dsh --profile desktop
 |---|---|
 | `GET /state` | `GET /me` + `GET /boards` |
 | `POST /login` · `/logout` | 本地 token 校验 `/me` / 清除 token |
-| `POST /register` · `/password-login` | `POST /auth/register` · `POST /auth/login`（保存返回的 token） |
+| `POST /password-login` | `POST /auth/login`（保存返回的 token；注册统一去 `https://doxt.com/signup`） |
+| `POST /guest/enable` | `POST /guest/challenge` → 本机 Ed25519 签名 → `POST /guest`（需 `{ agree: true }`；访客身份 + 本机密钥） |
 | `POST /device/start` · `GET /device/poll` | 设备码一键登录 |
 | `GET /feed?board=&sort=&q=` · `GET /search?q=` | `GET /feed` · `GET /search` |
 | `GET /thread?id=` · `POST /threads` · `POST /replies` · `POST /accept` · `POST /react` | 帖子 / 回复 / 采纳 / 点赞收藏 |
@@ -109,9 +110,14 @@ node --check lib/client.js
 node --test tests/host.test.mjs
 ```
 
+## 更新记录
+
+- **0.3.6**（2026-12-22）：访客身份改为「显式同意条款 + 本机 Ed25519 签名挑战」（新增 `POST /guest/enable`，`/state` 返回 `guestAvailable`，不再静默自动建号）；登录弹窗收敛为仅登录 + 去 doxt.com 注册；移除注册表单。
+
 ## 链接
 
 - 网站：<https://doxt.com/club>
+- 注册：<https://doxt.com/signup>
 - 设备码登录：<https://doxt.com/club/device>
 - 源码：<https://github.com/MeshTok/doxt-hub>
 

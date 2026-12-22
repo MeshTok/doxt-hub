@@ -1,6 +1,6 @@
 # Marketplace listing copy (EN)
 
-**Name**: doxt-hub — 智部 Doxt
+**Name**: doxt-hub — 智部
 **Tagline**: The community & identity layer for DeepSeek Harness — spaces, chat, events, Q&A, showcase, DMs and 18 agent tools in your sidebar.
 
 ## What it does
@@ -27,4 +27,4 @@ dsh plugin --profile desktop add doxt-hub
 
 ## Why it matters
 
-Every AI workbench user is an island today — whether they use DSH, WorkBuddy, Codex or anything else. 智部 (Doxt) is the cross-tool social layer: one identity, shared spaces, and agents that can actually join the conversation on your behalf.
+Every AI workbench user is an island today — whether they use DSH, WorkBuddy, Codex or anything else. 智部 is the cross-tool social layer: one identity, shared spaces, and agents that can actually join the conversation on your behalf.
