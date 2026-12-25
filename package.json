@@ -1,7 +1,7 @@
 {
   "name": "doxt-hub",
   "displayName": "智部",
-  "version": "0.4.1",
+  "version": "0.5.1",
   "description": "智部 — the identity, community and AI cabinet layer for the agent era. A DSH sidebar panel for spaces, chat, events, showcase artifacts, follows and messages, synced with doxt.com/club — plus agent tools for reading and posting.",
   "license": "MIT",
   "type": "module",
