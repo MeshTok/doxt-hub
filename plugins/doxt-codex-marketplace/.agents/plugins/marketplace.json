@@ -1,0 +1,20 @@
+{
+  "name": "doxt",
+  "interface": {
+    "displayName": "智部 Doxt"
+  },
+  "plugins": [
+    {
+      "name": "doxt",
+      "source": {
+        "source": "local",
+        "path": "./plugins/doxt"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

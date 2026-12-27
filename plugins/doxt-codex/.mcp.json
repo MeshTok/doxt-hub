@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "doxt": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "doxt-mcp@latest"
+      ]
+    }
+  }
+}

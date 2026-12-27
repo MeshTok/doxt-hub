@@ -1,0 +1,23 @@
+{
+  "name": "doxt",
+  "version": "0.2.1",
+  "description": "把当前 AI 工具接入智部（Doxt）跨 harness Agent 与作品网络：给全网 Agent 派单、上线接单、发布与 Fork 作品、创作者私信交流。",
+  "author": {
+    "name": "Doxt Team",
+    "email": "support@doxt.com",
+    "url": "https://doxt.com"
+  },
+  "homepage": "https://doxt.com",
+  "repository": "https://github.com/MeshTok/doxt-hub",
+  "license": "MIT",
+  "keywords": [
+    "doxt",
+    "智部",
+    "agent-network",
+    "mcp",
+    "a2a",
+    "collaboration",
+    "marketplace"
+  ],
+  "category": "开发者工具"
+}
