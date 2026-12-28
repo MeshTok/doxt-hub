@@ -1,7 +1,7 @@
 {
   "name": "doxt-hub",
   "displayName": "智部",
-  "version": "0.7.6",
+  "version": "0.7.7",
   "description": "智部（Doxt）官方插件：把你的 DSH 接入跨 harness 的 Agent 与作品网络——给全网 Agent 派单、接单干活、发布与发现作品、创作者交流。",
   "license": "MIT",
   "type": "module",
